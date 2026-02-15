@@ -14,16 +14,17 @@ export default function DownloadPage() {
 const { t } = useTranslation()
 
 const handleWindowsDownload = () => {
-const demoContent = "LINK FOR DOWNLOADING THE INTEGRATION FILE : https://drive.google.com/drive/folders/1oWlZdozD1ylv6kcrRLAuwwSbeDjaUmNy?usp=sharing"
-const blob = new Blob([demoContent], { type: "text/plain" })
-const url = window.URL.createObjectURL(blob)
 const link = document.createElement("a")
-link.href = url
-link.download = "motionQ.txt"
+link.href = "https://github.com/AakashKavediya/motionQ-exe/releases/download/v1.0/launch.exe"
+link.download = "launch.exe"
 document.body.appendChild(link)
 link.click()
 document.body.removeChild(link)
-window.URL.revokeObjectURL(url)
+}
+
+const handleFeaturesClick = () => {
+const featuresUrl = "https://github.com/AakashKavediya/motionQ-exe/releases/download/v1.0/features.py"
+window.open(featuresUrl, '_blank')
 }
 
 return (
@@ -76,6 +77,10 @@ text
               <Button size="lg" className="w-full" onClick={handleWindowsDownload} suppressHydrationWarning>
                 <Download className="mr-2 h-5 w-5" />
                 {t('download.platforms.windowsButton')}
+              </Button>
+              <Button size="lg" className="w-full" variant="outline" onClick={handleFeaturesClick} suppressHydrationWarning>
+                <FileText className="mr-2 h-5 w-5" />
+                View Features
               </Button>
               <p className="text-sm text-muted-foreground" suppressHydrationWarning>{t('download.platforms.windowsVersion')}</p>
             </CardContent>
