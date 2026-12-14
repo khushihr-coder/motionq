@@ -1,27 +1,41 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.Python
+.pytest_cache/
 
-# dependencies
-/node_modules
+# Virtual environments & local environment secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+ENV/
 
-# next.js
-/.next/
-/out/
+# PyInstaller build and release outputs (keep MotionQ.spec tracked)
+build/
+build_release/
+dist/
+dist_release/
+*.manifest
+Tesseract-OCR/
 
-# production
-/build
+# Vosk models (default model/ and model-en-in/ remain tracked on main;
+# ignore extra downloaded models or archives added locally)
+model/
+model-en-in/
+vosk-model-*/
+*.zip
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files
-.env*
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# Logs, OS & IDE files (preserve shared .vscode/settings.json)
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/*
+!.vscode/settings.json
